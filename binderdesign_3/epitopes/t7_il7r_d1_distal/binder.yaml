@@ -1,0 +1,27 @@
+# t7_il7r_d1_distal  (track 7, minibinder)
+# Anti-IL-7R 4A10 Fab epitope. NB: chain C of 6P50 is a 90-residue fragment, so the transfer covers only part of the receptor.
+# epitope from refstruct/cache/6P50.cif chain C vs partner chain(s) H,L
+#
+# WHOLE TARGET. Every chain is included in full - nothing is cropped, on
+# disk or in the include: below. A partial target makes refolding solve a
+# different problem from the one the assay measures, and on an oligomer it
+# removes the interface that holds the protomers in register.
+# Every res_index is a target.cif index (== label_seq_id; target.cif is
+# numbered 1..N per chain, no gaps), and binding: uses that SAME numbering -
+# confirmed in boltzgen/data/parse/schema.py, not assumed.
+# hotspots: 36,38..40,43..46,68..70,72,84
+# selection.csv maps target_cif_index <-> uniprot_pos and flags the epitope.
+
+entities:
+  - protein:
+      id: X
+      sequence: 55..95   # competition range 40-100 aa
+  - file:
+      path: ../_targets/t7_il_7r.cif
+      include:
+        - chain:
+            id: B
+      binding_types:
+        - chain:
+            id: B
+            binding: 36,38..40,43..46,68..70,72,84

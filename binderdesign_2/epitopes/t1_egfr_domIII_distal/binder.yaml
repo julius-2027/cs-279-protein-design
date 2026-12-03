@@ -1,0 +1,35 @@
+# t1_egfr_domIII_distal  (track 1, VHH)
+# Matuzumab Fab epitope on EGFR domain III, distinct from the cetuximab face.
+# epitope from refstruct/cache/3C09.cif chain D vs partner chain(s) L,H
+#
+# The target CIF is NOT cropped on disk. Cropping is the include: res_index:
+# selection below, applied by BoltzGen. Every res_index is a target.cif index
+# (== label_seq_id; target.cif is numbered 1..N per chain, no gaps).
+# hotspots: 428,430..431,449..458,460..461
+# VERIFY WITH `boltzgen check`: binding: is assumed to be in the same
+# target.cif numbering as include:, NOT renumbered within the selection.
+# selection.csv maps target_cif_index <-> uniprot_pos and flags the epitope.
+
+entities:
+  - file:
+      path: ../_targets/t1_egfr.cif
+      include:
+        - chain:
+            id: A
+            res_index: 368..509   # 142 of 609 residues
+      binding_types:
+        - chain:
+            id: A
+            binding: 428,430..431,449..458,460..461
+
+  # nanobody scaffolds: BoltzGen samples among these and designs the CDRs.
+  # Predicted output lengths are all inside the 100-150 aa VHH window.
+  - file:
+      path:
+        - ../../scaffolds/7eow.yaml
+        - ../../scaffolds/7xl0.yaml
+        - ../../scaffolds/8coh.yaml
+        - ../../scaffolds/gontivimab.yaml
+        - ../../scaffolds/isecarosmab.yaml
+        - ../../scaffolds/sonelokimab.yaml
+        - ../../scaffolds/8z8v.yaml

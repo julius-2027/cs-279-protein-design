@@ -1,0 +1,21 @@
+# t7_il7r_free  (track 7, minibinder)  [UNCONSTRAINED]
+# UNCONSTRAINED exploration arm for this target: no binding_types, so BoltzGen picks the site itself, anywhere on the target.
+#
+# WHOLE TARGET. Every chain is included in full - nothing is cropped, on
+# disk or in the include: below. A partial target makes refolding solve a
+# different problem from the one the assay measures, and on an oligomer it
+# removes the interface that holds the protomers in register.
+# Every res_index is a target.cif index (== label_seq_id; target.cif is
+# numbered 1..N per chain, no gaps), and binding: uses that SAME numbering -
+# confirmed in boltzgen/data/parse/schema.py, not assumed.
+# selection.csv maps target_cif_index <-> uniprot_pos and flags the epitope.
+
+entities:
+  - protein:
+      id: X
+      sequence: 55..95   # competition range 40-100 aa
+  - file:
+      path: ../_targets/t7_il_7r.cif
+      include:
+        - chain:
+            id: B

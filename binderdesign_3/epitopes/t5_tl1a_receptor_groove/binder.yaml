@@ -1,0 +1,31 @@
+# t5_tl1a_receptor_groove  (track 5, minibinder)
+# Receptor-binding groove of the TL1A trimer, from the DcR3 complex (3K51); 3MI8 gives the identical site. DcR3 and DR3 (TNFRSF25) bind the same groove between adjacent protomers, as TNFR1 does on TNF. This is the ONLY site any solved TL1A complex shows - all 7 PDB entries, 2 interfaces, 1 cluster. Chain C forms the far wall of the groove (9/11 site residues within 12 A, vs 2/11 for chain B). An earlier version kept only A+C for the 164 residues it saved, but TL1A is assayed as the trimer (brief: chains A, B, C) and chain B runs within 2.6 A of the A+C surface, so dropping it offered a face that does not exist. All three protomers, 492 residues.
+# epitope from refstruct/cache/3K51.cif chain A vs partner chain(s) B
+#
+# WHOLE TARGET. Every chain is included in full - nothing is cropped, on
+# disk or in the include: below. A partial target makes refolding solve a
+# different problem from the one the assay measures, and on an oligomer it
+# removes the interface that holds the protomers in register.
+# Every res_index is a target.cif index (== label_seq_id; target.cif is
+# numbered 1..N per chain, no gaps), and binding: uses that SAME numbering -
+# confirmed in boltzgen/data/parse/schema.py, not assumed.
+# hotspots: 98..105
+# selection.csv maps target_cif_index <-> uniprot_pos and flags the epitope.
+
+entities:
+  - protein:
+      id: X
+      sequence: 55..95   # competition range 40-100 aa
+  - file:
+      path: ../_targets/t5_tl1a.cif
+      include:
+        - chain:
+            id: A
+        - chain:
+            id: B
+        - chain:
+            id: C
+      binding_types:
+        - chain:
+            id: A
+            binding: 98..105

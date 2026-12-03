@@ -1,0 +1,27 @@
+# t7_il7r_il7_site  (track 7, minibinder)
+# IL-7 cytokine-binding face of IL-7Ralpha, straight from the 3DI3 complex.
+# epitope from ../targets/targets_out/raw/3DI3.cif chain B vs partner chain(s) A
+#
+# WHOLE TARGET. Every chain is included in full - nothing is cropped, on
+# disk or in the include: below. A partial target makes refolding solve a
+# different problem from the one the assay measures, and on an oligomer it
+# removes the interface that holds the protomers in register.
+# Every res_index is a target.cif index (== label_seq_id; target.cif is
+# numbered 1..N per chain, no gaps), and binding: uses that SAME numbering -
+# confirmed in boltzgen/data/parse/schema.py, not assumed.
+# hotspots: 65..67,86,88,122..123,175..177
+# selection.csv maps target_cif_index <-> uniprot_pos and flags the epitope.
+
+entities:
+  - protein:
+      id: X
+      sequence: 55..95   # competition range 40-100 aa
+  - file:
+      path: ../_targets/t7_il_7r.cif
+      include:
+        - chain:
+            id: B
+      binding_types:
+        - chain:
+            id: B
+            binding: 65..67,86,88,122..123,175..177

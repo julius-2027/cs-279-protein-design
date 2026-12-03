@@ -1,0 +1,20 @@
+# Draft spec for a MINIBINDER (protocol: protein-anything).
+# Binder length is sampled from 60..100; adjust as you like.
+entities:
+  - protein:
+      id: X
+      sequence: 60..100
+  - file:
+      path: target.cif
+      include:
+        - chain:
+            id: A
+        - chain:
+            id: B
+        - chain:
+            id: C
+      # Optional: steer the binder to an epitope, using the NEW numbering from residue_map.csv:
+      # binding_types:
+      #   - chain:
+      #       id: A
+      #       binding: 10..20,45

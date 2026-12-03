@@ -1,0 +1,27 @@
+# t7_il7r_d2_distal  (track 7, minibinder)
+# Anti-IL-7R 2B8 Fab epitope, distinct from the cytokine site.
+# epitope from refstruct/cache/6P67.cif chain K vs partner chain(s) A,B
+#
+# WHOLE TARGET. Every chain is included in full - nothing is cropped, on
+# disk or in the include: below. A partial target makes refolding solve a
+# different problem from the one the assay measures, and on an oligomer it
+# removes the interface that holds the protomers in register.
+# Every res_index is a target.cif index (== label_seq_id; target.cif is
+# numbered 1..N per chain, no gaps), and binding: uses that SAME numbering -
+# confirmed in boltzgen/data/parse/schema.py, not assumed.
+# hotspots: 98..99,113,151,187
+# selection.csv maps target_cif_index <-> uniprot_pos and flags the epitope.
+
+entities:
+  - protein:
+      id: X
+      sequence: 55..95   # competition range 40-100 aa
+  - file:
+      path: ../_targets/t7_il_7r.cif
+      include:
+        - chain:
+            id: B
+      binding_types:
+        - chain:
+            id: B
+            binding: 98..99,113,151,187

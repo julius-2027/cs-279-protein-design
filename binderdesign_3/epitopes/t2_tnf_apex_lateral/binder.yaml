@@ -1,0 +1,39 @@
+# t2_tnf_apex_lateral  (track 2, VHH)
+# Infliximab Fab epitope on human TNF-alpha (99.3% id transfer).
+# epitope from refstruct/4G3Y.cif chain C vs partner chain(s) L,H
+#
+# WHOLE TARGET. Every chain is included in full - nothing is cropped, on
+# disk or in the include: below. A partial target makes refolding solve a
+# different problem from the one the assay measures, and on an oligomer it
+# removes the interface that holds the protomers in register.
+# Every res_index is a target.cif index (== label_seq_id; target.cif is
+# numbered 1..N per chain, no gaps), and binding: uses that SAME numbering -
+# confirmed in boltzgen/data/parse/schema.py, not assumed.
+# hotspots: 18..20,62..63,65..66,69..70,72,132..136
+# selection.csv maps target_cif_index <-> uniprot_pos and flags the epitope.
+
+entities:
+  - file:
+      path: ../_targets/t2_tnf.cif
+      include:
+        - chain:
+            id: A
+        - chain:
+            id: B
+        - chain:
+            id: C
+      binding_types:
+        - chain:
+            id: A
+            binding: 18..20,62..63,65..66,69..70,72,132..136
+
+  # nanobody scaffolds: BoltzGen samples among these and designs the CDRs.
+  # Predicted output lengths are all inside the 100-150 aa VHH window.
+  - file:
+      path:
+        - ../../scaffolds/7eow.yaml
+        - ../../scaffolds/7xl0.yaml
+        - ../../scaffolds/8coh.yaml
+        - ../../scaffolds/gontivimab.yaml
+        - ../../scaffolds/isecarosmab.yaml
+        - ../../scaffolds/sonelokimab.yaml

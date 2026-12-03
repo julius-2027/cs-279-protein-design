@@ -1,0 +1,25 @@
+# t7_il7r_il7_site  (track 7, minibinder)
+# IL-7 cytokine-binding face of IL-7Ralpha, straight from the 3DI3 complex.
+# epitope from ../targets/targets_out/raw/3DI3.cif chain B vs partner chain(s) A
+#
+# The target CIF is NOT cropped on disk. Cropping is the include: res_index:
+# selection below, applied by BoltzGen. Every res_index is a target.cif index
+# (== label_seq_id; target.cif is numbered 1..N per chain, no gaps).
+# hotspots: 65..67,86,88,122..123,175..177
+# VERIFY WITH `boltzgen check`: binding: is assumed to be in the same
+# target.cif numbering as include:, NOT renumbered within the selection.
+# selection.csv maps target_cif_index <-> uniprot_pos and flags the epitope.
+
+entities:
+  - protein:
+      id: X
+      sequence: 55..95   # competition range 40-100 aa
+  - file:
+      path: ../_targets/t7_il_7r.cif
+      include:
+        - chain:
+            id: B
+      binding_types:
+        - chain:
+            id: B
+            binding: 65..67,86,88,122..123,175..177

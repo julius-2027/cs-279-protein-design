@@ -1,0 +1,111 @@
+Target 1: EGFR
+Target
+EGFR
+Design goal
+VHH
+Additional requirement
+Measure affinity at pH 6.0
+Sequence (UniProt)
+P00533-1
+Residue range
+Met1-Ser645
+Reference structure
+6ARU chain A
+Target tag
+C-terminal His-tag
+Target 2: TNF-α
+Target
+TNF-α
+Design goal
+VHH
+Additional requirement
+None
+Sequence (UniProt)
+P01375
+Residue range
+Val77-Leu233
+Reference structure
+1TNF chains A, B, and C
+Oligomeric state
+Trimer
+Target tag
+C-terminal His-tag
+Target 3: GLP-1R
+Target
+GLP-1R
+Design goal
+VHH
+Additional requirement
+Agonist
+Sequence (UniProt)
+P43220
+Residue range
+Arg24-Ser432
+Reference structure
+6X18 chain R
+Target tag
+N-terminal Flag-tag, C-terminal His-tag
+Target 4: TfR1
+Target
+TfR1（CD71）
+Design goal
+VHH
+Additional requirement
+None
+Sequence (UniProt)
+P02786
+Residue range
+Cys89-Phe760
+Reference structure
+11QC chains A and B
+Oligomeric state
+Dimer
+Target tag
+N-terminal His-tag
+Target 5: TL1A
+Target
+TL1A（TNFSF15）
+Design goal
+minibinder
+Additional requirement
+None
+Sequence (UniProt)
+O95150
+Residue range
+Leu72-Leu251
+Reference structure
+2RE9 chains A, B, and C
+Oligomeric state
+Trimer
+Target tag
+N-terminal His-tag
+Target 6: TNFR1
+Target
+TNFR1（TNFRSF1A）
+Design goal
+VHH
+Additional requirement
+None
+Sequence (UniProt)
+P19438-1
+Residue range
+Leu30-Thr211
+Reference structure
+9S3I chain A
+Target tag
+C-terminal His-tag
+Target 7: IL-7Rα
+Target
+IL-7Rα（CD127）
+Design goal
+minibinder
+Additional requirement
+None
+Sequence (UniProt)
+P16871-1
+Residue range
+Glu21-Asp239
+Reference structure
+3DI3 chain B
+Target tag
+C-terminal His-tag

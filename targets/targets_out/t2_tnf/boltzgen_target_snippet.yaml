@@ -1,0 +1,18 @@
+# TARGET HALF ONLY for a VHH (protocol: nanobody-anything).
+# Copy the nanobody design entity/scaffold section from the example in
+# boltzgen/example/ (the nanobody one) and paste the 'file' entity below into it.
+entities:
+  - file:
+      path: target.cif
+      include:
+        - chain:
+            id: A
+        - chain:
+            id: B
+        - chain:
+            id: C
+      # Optional: steer the binder to an epitope, using the NEW numbering from residue_map.csv:
+      # binding_types:
+      #   - chain:
+      #       id: A
+      #       binding: 10..20,45

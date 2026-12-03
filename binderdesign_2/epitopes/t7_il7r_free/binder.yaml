@@ -1,0 +1,17 @@
+# t7_il7r_free  (track 7, minibinder)  [UNCONSTRAINED]
+# UNCONSTRAINED exploration arm for this target: no binding_types, so BoltzGen picks the site itself. It borrows the include: selection of t7_il7r_il7_site purely for structural context and target size; it is not aimed at that epitope.
+#
+# The target CIF is NOT cropped on disk. Cropping is the include: res_index:
+# selection below, applied by BoltzGen. Every res_index is a target.cif index
+# (== label_seq_id; target.cif is numbered 1..N per chain, no gaps).
+# selection.csv maps target_cif_index <-> uniprot_pos and flags the epitope.
+
+entities:
+  - protein:
+      id: X
+      sequence: 55..95   # competition range 40-100 aa
+  - file:
+      path: ../_targets/t7_il_7r.cif
+      include:
+        - chain:
+            id: B

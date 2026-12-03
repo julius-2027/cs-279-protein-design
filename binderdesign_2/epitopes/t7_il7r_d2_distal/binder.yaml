@@ -1,0 +1,25 @@
+# t7_il7r_d2_distal  (track 7, minibinder)
+# Anti-IL-7R 2B8 Fab epitope, distinct from the cytokine site.
+# epitope from refstruct/cache/6P67.cif chain K vs partner chain(s) A,B
+#
+# The target CIF is NOT cropped on disk. Cropping is the include: res_index:
+# selection below, applied by BoltzGen. Every res_index is a target.cif index
+# (== label_seq_id; target.cif is numbered 1..N per chain, no gaps).
+# hotspots: 98..99,113,151,187
+# VERIFY WITH `boltzgen check`: binding: is assumed to be in the same
+# target.cif numbering as include:, NOT renumbered within the selection.
+# selection.csv maps target_cif_index <-> uniprot_pos and flags the epitope.
+
+entities:
+  - protein:
+      id: X
+      sequence: 55..95   # competition range 40-100 aa
+  - file:
+      path: ../_targets/t7_il_7r.cif
+      include:
+        - chain:
+            id: B
+      binding_types:
+        - chain:
+            id: B
+            binding: 98..99,113,151,187

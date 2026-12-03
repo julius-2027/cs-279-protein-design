@@ -1,0 +1,27 @@
+# t3_glp1r_free  (track 3, VHH)  [UNCONSTRAINED]
+# UNCONSTRAINED exploration arm for this target: no binding_types, so BoltzGen picks the site itself. It borrows the include: selection of t3_glp1r_ecd_orthosteric purely for structural context and target size; it is not aimed at that epitope.
+#
+# The target CIF is NOT cropped on disk. Cropping is the include: res_index:
+# selection below, applied by BoltzGen. Every res_index is a target.cif index
+# (== label_seq_id; target.cif is numbered 1..N per chain, no gaps).
+# selection.csv maps target_cif_index <-> uniprot_pos and flags the epitope.
+
+entities:
+  - file:
+      path: ../_targets/t3_glp_1r.cif
+      include:
+        - chain:
+            id: R
+            res_index: 1..118   # 118 of 384 residues
+
+  # nanobody scaffolds: BoltzGen samples among these and designs the CDRs.
+  # Predicted output lengths are all inside the 100-150 aa VHH window.
+  - file:
+      path:
+        - ../../scaffolds/7eow.yaml
+        - ../../scaffolds/7xl0.yaml
+        - ../../scaffolds/8coh.yaml
+        - ../../scaffolds/gontivimab.yaml
+        - ../../scaffolds/isecarosmab.yaml
+        - ../../scaffolds/sonelokimab.yaml
+        - ../../scaffolds/8z8v.yaml

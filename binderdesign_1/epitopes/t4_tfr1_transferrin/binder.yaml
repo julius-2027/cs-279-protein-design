@@ -1,0 +1,38 @@
+# t4_tfr1_transferrin  (track 4, VHH)
+# The natural transferrin site on TfR1, from 1SUV (both transferrin lobes). NOT the same footprint as the HFE arm: HFE and transferrin are usually described as competing for one site, but measured against our HFE-derived arm the transferrin interfaces score Jaccard 0.34-0.48 (1SUV, 3S9L/M/N, 6D03) while HFE interfaces score 0.58-0.65. Overlapping, clearly distinct. Note a transferrin-blocking binder would block iron uptake - irrelevant for a KD-scored track, but it is why the published TfR1 binders avoid this site.
+# epitope from refstruct/cache/1SUV.cif chain A vs partner chain(s) C,E
+#
+# The target CIF is NOT cropped on disk. Cropping is the include: res_index:
+# selection below, applied by BoltzGen. Every res_index is a target.cif index
+# (== label_seq_id; target.cif is numbered 1..N per chain, no gaps).
+# hotspots: 498,501..503,505..506,508,519,522..523,525
+# VERIFY WITH `boltzgen check`: binding: is assumed to be in the same
+# target.cif numbering as include:, NOT renumbered within the selection.
+# selection.csv maps target_cif_index <-> uniprot_pos and flags the epitope.
+
+entities:
+  - file:
+      path: ../_targets/t4_tfr1.cif
+      include:
+        - chain:
+            id: A
+            res_index: 476..639   # 164 of 639 residues
+        - chain:
+            id: B
+            res_index: 476..639   # 164 of 639 residues
+      binding_types:
+        - chain:
+            id: A
+            binding: 498,501..503,505..506,508,519,522..523,525
+
+  # nanobody scaffolds: BoltzGen samples among these and designs the CDRs.
+  # Predicted output lengths are all inside the 100-150 aa VHH window.
+  - file:
+      path:
+        - ../../scaffolds/7eow.yaml
+        - ../../scaffolds/7xl0.yaml
+        - ../../scaffolds/8coh.yaml
+        - ../../scaffolds/gontivimab.yaml
+        - ../../scaffolds/isecarosmab.yaml
+        - ../../scaffolds/sonelokimab.yaml
+        - ../../scaffolds/8z8v.yaml
